@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --kipu-ink: #161410;
+  --kipu-sand: #f5f1e8;
+  --kipu-gold: #c9a227;
+}
+
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kipu-sand);
+  color: var(--kipu-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.kipu-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(22 20 16 / 0.1);
+  background: #fffdf8;
+  box-shadow: 0 18px 40px -28px rgb(22 20 16 / 0.35);
+}
+
+.kipu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgb(22 20 16 / 0.15);
+  background: #fffdf8;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.kipu-button:hover:not(:disabled) {
+  background: #f2ead7;
+}
+
+.kipu-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.kipu-button-primary {
+  border-color: var(--kipu-ink);
+  background: var(--kipu-ink);
+  color: #fffdf8;
+}
+
+.kipu-button-primary:hover:not(:disabled) {
+  background: #2d2920;
+}
+
+.kipu-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(22 20 16 / 0.18);
+  background: #fff;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.kipu-input:focus {
+  border-color: var(--kipu-gold);
+  box-shadow: 0 0 0 3px rgb(201 162 39 / 0.2);
+}
+
+.grid-viewport {
+  position: relative;
+  max-height: 62vh;
+  overflow: auto;
+  contain: strict;
+}
+
+.grid-row {
+  display: grid;
+  align-items: stretch;
+  border-bottom: 1px solid rgb(22 20 16 / 0.08);
+  background: #fffdf8;
+}
+
+.grid-row:nth-child(even) {
+  background: #faf6ed;
+}
+
+.grid-cell {
+  min-width: 0;
+  border-right: 1px solid rgb(22 20 16 / 0.06);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+}
+
+.grid-cell input,
+.grid-cell select {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: transparent;
+  padding: 0.25rem 0.35rem;
+  font-size: 0.82rem;
+}
+
+.grid-cell input:focus,
+.grid-cell select:focus {
+  border-color: var(--kipu-gold);
+  background: #fff;
+  outline: none;
+}
