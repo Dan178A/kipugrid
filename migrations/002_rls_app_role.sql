@@ -225,7 +225,7 @@ GRANT UPDATE (label, icon, updated_at) ON core.entity_def TO kipu_app;
 
 GRANT SELECT ON core.field_def TO kipu_app;
 GRANT INSERT (org_id, entity_id, key, label, data_type, config_json, order_index) ON core.field_def TO kipu_app;
-GRANT UPDATE (label, config_json, order_index, updated_at) ON core.field_def TO kipu_app;
+GRANT UPDATE (label, data_type, config_json, order_index, updated_at) ON core.field_def TO kipu_app;
 
 GRANT SELECT ON core.view_def TO kipu_app;
 
