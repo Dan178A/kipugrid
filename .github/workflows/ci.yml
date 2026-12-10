@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API Go + PostgreSQL
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: kipu_owner
+          POSTGRES_PASSWORD: ci_owner_password
+          POSTGRES_DB: kipugrid
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U kipu_owner -d kipugrid"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      KIPU_DB_HOST: 127.0.0.1
+      KIPU_DB_PORT: 5432
+      KIPU_DB_NAME: kipugrid
+      KIPU_DB_SSLMODE: disable
+      KIPU_DB_ADMIN_USER: kipu_owner
+      KIPU_DB_ADMIN_PASSWORD: ci_owner_password
+      KIPU_DB_APP_USER: kipu_app
+      KIPU_DB_APP_PASSWORD: ci_app_password
+      KIPU_SESSION_TTL_HOURS: 24
+      KIPU_COOKIE_SECURE: "false"
+      KIPU_ALLOWED_ORIGINS: http://localhost:3103
+      TEST_ADMIN_DATABASE_URL: postgres://kipu_owner:ci_owner_password@127.0.0.1:5432/kipugrid?sslmode=disable
+      TEST_APP_DATABASE_URL: postgres://kipu_app:ci_app_password@127.0.0.1:5432/kipugrid?sslmode=disable
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+      - name: Comprobar formato
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - name: Vet
+        run: go vet ./...
+      - name: Compilar
+        run: go build ./...
+      - name: Aplicar migraciones y crear rol de aplicación
+        run: go run ./cmd/migrate
+      - name: Tests (incluye RLS contra PostgreSQL real)
+        run: go test ./... -count=1 -v
+
+  web:
+    name: Web Nuxt 4
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Tests unitarios
+        run: pnpm test
+      - name: Build
+        run: pnpm build
