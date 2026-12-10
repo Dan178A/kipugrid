@@ -5,6 +5,8 @@ docs/ARCHITECTURE.md
 # Entorno y dependencias
 .env
 .env.*
+# La plantilla de variables sí se versiona.
+!.env.example
 node_modules/
 .nuxt/
 .output/
@@ -17,3 +19,10 @@ __pycache__/
 *.exe
 *.log
 .DS_Store
+
+# Artefactos de build y pruebas
+api/bin/
+api/coverage.out
+web/.data/
+web/coverage/
+*.tsbuildinfo

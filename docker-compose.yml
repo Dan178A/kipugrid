@@ -1,15 +1,29 @@
 services:
   postgres:
     image: postgres:17-alpine
+    # Las contraseñas se interpolan desde un archivo .env local (nunca versionado).
+    # Copia .env.example como .env y define tus propias claves antes de levantar.
     environment:
       POSTGRES_USER: kipu_owner
-      POSTGRES_PASSWORD: dev_only_change_me
+      POSTGRES_PASSWORD: ${KIPU_DB_PASSWORD:?Define KIPU_DB_PASSWORD en el archivo .env}
       POSTGRES_DB: kipugrid
+      # Rol de aplicacion (sin privilegios) creado por docker/initdb al inicializar.
+      KIPU_APP_DB_USER: ${KIPU_APP_DB_USER:-kipu_app}
+      KIPU_APP_DB_PASSWORD: ${KIPU_APP_DB_PASSWORD:?Define KIPU_APP_DB_PASSWORD en el archivo .env}
     ports:
-      - "5432:5432"
+      # El puerto 5432 del host suele estar ocupado: la BD publica en 5435.
+      - "5435:5432"
     volumes:
       - kipu_pgdata:/var/lib/postgresql/data
-      - ./migrations:/docker-entrypoint-initdb.d:ro
+      - ./migrations:/docker-entrypoint-migrations.d:ro
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Se usa TCP a proposito: durante la inicializacion el servidor temporal
+      # solo escucha el socket Unix, asi el contenedor no se marca "sano" antes de tiempo.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
 volumes:
   kipu_pgdata:

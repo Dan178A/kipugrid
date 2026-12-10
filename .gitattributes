@@ -1,0 +1,9 @@
+# Finales de línea LF obligatorios.
+# - *.sh y *.yml se montan o leen dentro de contenedores Linux.
+# - *.sql se aplican con psql.
+# - .env* lo leen docker compose y la API: un CR residual alteraría las claves.
+*.sh text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.env* text eol=lf
