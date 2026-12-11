@@ -17,7 +17,7 @@
 Equipos operativos en clínicas, talleres, constructoras y distribuidoras gestionan su día a día en hojas de cálculo compartidas donde cualquiera puede borrar filas, no existe aislamiento real entre clientes o sucursales y programar una pantalla CRUD por cada módulo nuevo frena el producto.
 
 ### Qué resuelve KipuGrid
-**KipuGrid** reemplaza los CRUDs repetitivos con **una única interfaz genérica guiada por catálogo** en PostgreSQL. Crear una tabla, cambiar columnas o habilitar una vista nueva equivale a registrar metadatos, mientras que el motor de base de datos garantiza el aislamiento multi-cliente mediante **`FORCE ROW LEVEL SECURITY`**.
+**KipuGrid** reemplaza los CRUDs repetitivos con **una única interfaz genérica guiada por catálogo** en PostgreSQL. Registrar una entidad con sus campos tipados en el catálogo basta para tener pantalla, y las vistas declaradas en el catálogo (`grid`, `board`, `summary`) determinan cómo se presenta cada conjunto de datos, mientras que el motor de base de datos garantiza el aislamiento multi-cliente mediante **`FORCE ROW LEVEL SECURITY`**.
 
 ---
 
